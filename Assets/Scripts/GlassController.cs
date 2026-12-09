@@ -49,7 +49,10 @@ public class GlassController : MonoBehaviour
         toolController.UpdatePreview(hit.point, hit.normal, forward);
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            toolController.PlayHammerStrike();
             ApplyToolImpact(hit.point, hit.normal, forward);
+        }
     }
 
     public void LoadShape(GameObject shapePrefab)
