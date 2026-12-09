@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -15,7 +16,6 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip missClip;
     [SerializeField] private AudioClip shatterClip;
     [SerializeField] private AudioClip uiClickClip;
-
 
     private float minPitch = 0.92f;
     private float maxPitch = 1.08f;
@@ -51,11 +51,28 @@ public class AudioManager : MonoBehaviour
             musicSource.Stop();
     }
 
-    public void PlayHitSound()
+    public void PlayHitSound(bool doubleHit = false)
     {
         if (sfxSource == null || hitClip == null)
             return;
 
+        if (doubleHit)
+        {
+            StartCoroutine(PlayDoubleHitRoutine());
+            return;
+        }
+
+        sfxSource.pitch = Random.Range(minPitch, maxPitch);
+        sfxSource.PlayOneShot(hitClip);
+    }
+
+    private IEnumerator PlayDoubleHitRoutine()
+    {
+        yield return new WaitForSeconds(0.08f);
+        sfxSource.pitch = Random.Range(minPitch, maxPitch);
+        sfxSource.PlayOneShot(hitClip);
+
+        yield return new WaitForSeconds(0.22f);
         sfxSource.pitch = Random.Range(minPitch, maxPitch);
         sfxSource.PlayOneShot(hitClip);
     }

@@ -74,13 +74,13 @@ public class GameManager : MonoBehaviour
         return shapePrefabs[randomIndex];
     }
 
-    public void RegisterHit()
+    public void RegisterHit(bool doubleHit = false)
     {
         if (!IsPlaying)
             return;
 
         if (audioManager != null)
-            audioManager.PlayHitSound();
+            audioManager.PlayHitSound(doubleHit);
 
         int current = glassController.CompletedSegments;
         int total = glassController.TotalSegments;
@@ -125,7 +125,6 @@ public class GameManager : MonoBehaviour
 
     private void EndGame(bool victory)
     {
-
         if (audioManager != null)
         {
             if (victory)

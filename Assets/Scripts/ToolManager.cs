@@ -44,6 +44,7 @@ public class ToolController : MonoBehaviour
     private Vector3 chiselBasePosInAnimator;
 
     public ChiselTool CurrentTool => (tools != null && tools.Count > 0) ? tools[currentToolIndex] : null;
+    public bool IsDoubleStrikeTool => currentToolIndex == 2;
 
     private void Reset()
     {
