@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 
@@ -13,12 +14,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textAttempts;
     [SerializeField] private TextMeshProUGUI textProgress;
 
-    [Header("Texto de Resultado")]
-    [SerializeField] private TextMeshProUGUI textResultTitle;
+    [Header("Imagem de Resultado")]
+    [SerializeField] private Image resultTitleImage;
+    [SerializeField] private Sprite victorySprite;
+    [SerializeField] private Sprite defeatSprite;
 
     void Start()
     {
-        // Garante que o jogo comece exibindo o Menu Principal
         ShowMainMenu();
     }
 
@@ -49,17 +51,16 @@ public class UIManager : MonoBehaviour
 
         if (victory)
         {
-            textResultTitle.text = "FIGURA REVELADA!";
+            resultTitleImage.sprite = victorySprite;
         }
         else
         {
-            textResultTitle.text = "VIDRO DESTRUÍDO!";
+            resultTitleImage.sprite = defeatSprite;
         }
     }
 
     public void RestartGame()
     {
-        // Recarrega a cena atual
         Scene activeScene = SceneManager.GetActiveScene();
         SceneManager.LoadScene(activeScene.name);
     }
