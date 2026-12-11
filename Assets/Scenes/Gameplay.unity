@@ -593,6 +593,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   uiManager: {fileID: 758481749}
   glassController: {fileID: 1823253916}
+  cameraShake: {fileID: 479873608}
   shapePrefabs:
   - {fileID: 6570143205330105774, guid: 737395933c109ad4da5561ef27be1c7a, type: 3}
   - {fileID: 5022839122890840791, guid: 0c09ac8018e7e9047bb33709ba51ce9a, type: 3}
@@ -1748,6 +1749,7 @@ GameObject:
   - component: {fileID: 479873605}
   - component: {fileID: 479873604}
   - component: {fileID: 479873607}
+  - component: {fileID: 479873608}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1873,6 +1875,24 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &479873608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 479873603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 633d84f2754be184188d9cf5325803d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
+  lightDuration: 0.05
+  lightMagnitude: 0.015
+  heavyDuration: 0.13
+  heavyMagnitude: 0.08
+  impactDelay: 0.08
+  doubleHitInterval: 0.22
 --- !u!1 &508173429
 GameObject:
   m_ObjectHideFlags: 0

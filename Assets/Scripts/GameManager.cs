@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     [Header("Ref")]
     [SerializeField] private UIManager uiManager;
     [SerializeField] private GlassController glassController;
+    [SerializeField] private CameraShake cameraShake;
 
     [Header("Prefabs")]
     [SerializeField] private GameObject[] shapePrefabs;
@@ -82,6 +83,9 @@ public class GameManager : MonoBehaviour
         if (audioManager != null)
             audioManager.PlayHitSound(doubleHit);
 
+        if (cameraShake != null)
+            cameraShake.ShakeLight(doubleHit);
+
         int current = glassController.CompletedSegments;
         int total = glassController.TotalSegments;
 
@@ -101,6 +105,9 @@ public class GameManager : MonoBehaviour
 
         if (audioManager != null)
             audioManager.PlayMissSound();
+
+        if (cameraShake != null)
+            cameraShake.ShakeHeavy();
 
         remainingAttempts--;
 
@@ -137,6 +144,10 @@ public class GameManager : MonoBehaviour
                 audioManager.PlayShatterSound();
             }
         }
+
+        if (!victory && cameraShake != null)
+            cameraShake.ShakeDefeat();
+
         CurrentState = GameState.Ended;
         uiManager.ShowResult(victory);
     }
