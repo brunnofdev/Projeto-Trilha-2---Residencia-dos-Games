@@ -4130,11 +4130,11 @@ MonoBehaviour:
       m_Calls: []
   m_text: '[Clique Esq.] Esculpir vidro
 
-    
+
 
     [1 / 2 / 3] Trocar ferramenta
 
-    
+
 
     [R] Girar ferramenta'
   m_isRightToLeft: 0
@@ -6325,6 +6325,8 @@ MonoBehaviour:
   shapeContainer: {fileID: 1043209478}
   crackPrefab: {fileID: 2021976425614847137, guid: 3a6520fe1afc8be42ac516fa224294e0, type: 3}
   crackContainer: {fileID: 1903773946}
+  hitParticlePrefab: {fileID: 5234135869315995724, guid: a042fbecb47056241a6b38acb33fa2a2, type: 3}
+  missParticlePrefab: {fileID: 7045267642383528301, guid: 8b6aa2e5ec5366a4382dff9858391a36, type: 3}
 --- !u!65 &1823253917
 BoxCollider:
   m_ObjectHideFlags: 0

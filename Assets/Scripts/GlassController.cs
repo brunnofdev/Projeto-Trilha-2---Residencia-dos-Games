@@ -14,6 +14,8 @@ public class GlassController : MonoBehaviour
     [Header("Efeitos")]
     [SerializeField] private GameObject crackPrefab;
     [SerializeField] private Transform crackContainer;
+    [SerializeField] private ParticleSystem hitParticlePrefab;
+    [SerializeField] private ParticleSystem missParticlePrefab;
 
     private Camera mainCamera;
     private SegmentScript[] segments;
@@ -95,6 +97,7 @@ public class GlassController : MonoBehaviour
             if (!hitAny)
             {
                 SpawnCrackEffect(worldCenter, normal);
+                SpawnParticles(missParticlePrefab, worldCenter, normal);
                 gameManager.RegisterMiss();
                 return;
             }
@@ -107,6 +110,7 @@ public class GlassController : MonoBehaviour
             {
                 completedSegments++;
                 newlyCompleted++;
+                SpawnParticles(hitParticlePrefab, segment.transform.position, normal);
             }
         }
 
@@ -121,6 +125,16 @@ public class GlassController : MonoBehaviour
         Quaternion rot = Quaternion.FromToRotation(Vector3.up, normal) * Quaternion.Euler(90f, Random.Range(0f, 360f), 0f);
         GameObject crack = Instantiate(crackPrefab, position + normal * 0.01f, rot, crackContainer);
         crack.transform.localScale = Vector3.one * 0.7f;
+    }
+
+    private void SpawnParticles(ParticleSystem prefab, Vector3 position, Vector3 normal)
+    {
+        if (prefab == null) return;
+
+        Quaternion rot = Quaternion.LookRotation(normal);
+        ParticleSystem ps = Instantiate(prefab, position + normal * 0.02f, rot);
+        ps.Play();
+        Destroy(ps.gameObject, ps.main.duration + ps.main.startLifetime.constantMax);
     }
 
     private void ClearChildren(Transform container)
