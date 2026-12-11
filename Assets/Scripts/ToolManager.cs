@@ -20,6 +20,8 @@ public class ToolController : MonoBehaviour
         public float rotationStep = 45f;
     }
 
+    [SerializeField] private UIManager uiManager;
+
     [Header("Ferramentas Disponíveis")]
     [SerializeField] private List<ChiselTool> tools = new List<ChiselTool>();
 
@@ -93,6 +95,7 @@ public class ToolController : MonoBehaviour
 
         BuildPreviewVisual();
         UpdateToolVisuals();
+        UpdateToolNameOnHUD();
     }
 
     private void Update()
@@ -154,6 +157,15 @@ public class ToolController : MonoBehaviour
         currentAngle = 0f;
         BuildPreviewVisual();
         UpdateToolVisuals();
+        UpdateToolNameOnHUD();
+    }
+
+    private void UpdateToolNameOnHUD()
+    {
+        if (uiManager != null && CurrentTool != null)
+        {
+            uiManager.UpdateToolUI(CurrentTool.toolName);
+        }
     }
 
     public void RotateTool()
