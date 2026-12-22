@@ -4,6 +4,10 @@ Todas as mudanças importantes do **Glass Breaker** são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o padrão `MAIOR.MENOR.CORREÇÃO`
 (1.1.0 = funcionalidades novas que não quebram o que já existia).
 
+## [1.2.0] - não publicado
+
+Atualização: **Modo Difícil, recorde em todos os modos e menu de pausa**. Detalhes em [PATCH-1.2.0.md](PATCH-1.2.0.md).
+
 ## [1.1.0] - 2026-12-19
 
 Atualização: **Modo Livre, Sistema de Pontuação e Tutorial**.

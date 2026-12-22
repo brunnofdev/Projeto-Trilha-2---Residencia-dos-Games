@@ -28,7 +28,7 @@ public class GlassController : MonoBehaviour
 
     private void Update()
     {
-        if (gameManager == null || !gameManager.IsPlaying || Mouse.current == null || toolController == null || glassCollider == null)
+        if (gameManager == null || !gameManager.IsPlaying || gameManager.IsPaused || Mouse.current == null || toolController == null || glassCollider == null)
         {
             if (toolController != null) toolController.HidePreview();
             return;
@@ -80,8 +80,10 @@ public class GlassController : MonoBehaviour
 
         foreach (var seg in tool.segments)
         {
-            Vector3 worldCenter = centerPoint + (rot * seg.localOffset);
-            Collider[] overlaps = Physics.OverlapBox(worldCenter, seg.size * 0.5f, rot);
+            float scale = toolController.SizeScale; // 1, exceto no Modo Dificil
+            Vector3 worldCenter = centerPoint + (rot * (seg.localOffset * scale));
+            Vector3 halfExtents = new Vector3(seg.size.x * scale, seg.size.y, seg.size.z * scale) * 0.5f;
+            Collider[] overlaps = Physics.OverlapBox(worldCenter, halfExtents, rot);
 
             bool hitAny = false;
             foreach (Collider col in overlaps)

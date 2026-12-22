@@ -8,7 +8,7 @@ alterados em [CHANGELOG.md](CHANGELOG.md).
 
 ## Como jogar
 
-1. No menu, escolha o modo (**Clássico** ou **Livre**) e clique em **Iniciar**.
+1. No menu, escolha o modo (**Clássico**, **Livre** ou **Difícil**) e clique em **Iniciar**.
 2. Mire com o mouse: a marca na superfície mostra onde a pancada vai acertar.
 3. Clique com o botão esquerdo para golpear. Cada segmento acertado conta; errar racha o vidro.
 4. Quebre todos os segmentos da forma para vencer.
@@ -24,21 +24,23 @@ Na primeira vez que o jogo é aberto, um tutorial aparece sozinho. Depois, ele f
 | Girar a ferramenta | `R` ou botão direito do mouse |
 | Mostrar/esconder controles | `H` |
 | Pular a forma (só no modo Livre) | `N` |
+| Pausar / voltar ao menu | `Esc` |
 
 ### Modos de jogo
 
 | Modo | Tentativas | Pontuação | Recorde |
 |---|---|---|---|
 | **Clássico** | Limitadas (derrota ao acabarem) | Sim | Sim |
-| **Livre** | Ilimitadas, sem derrota | Sim | Não (é modo de treino) |
+| **Livre** | Ilimitadas, sem derrota | Sim | Sim |
+| **Difícil** | Limitadas, ferramenta muda de tamanho e gira | Sim | Sim |
 
 ### Pontuação
 
 - Cada segmento quebrado vale **100 pontos**.
 - Acertos seguidos formam um **combo** e aumentam o multiplicador: ×1,25, ×1,5 ... até ×3. Errar zera o combo.
-- No modo Clássico, cada tentativa que sobra na vitória dá **+50** de bônus.
+- Nos modos Clássico e Difícil, cada tentativa que sobra na vitória dá **+50** de bônus.
 - **Estrelas** na vitória: 3 sem erros, 2 com até 2 erros, 1 com mais erros.
-- O recorde do modo Clássico fica salvo no computador.
+- Cada modo tem seu recorde salvo no computador.
 
 ## Requisitos para abrir o projeto
 

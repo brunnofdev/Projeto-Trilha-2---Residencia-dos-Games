@@ -102,18 +102,18 @@ public class TutorialUI : MonoBehaviour
             "<b>[H]</b> mostra os controles durante a partida.",
 
             "<b>Clássico</b>\n" +
-            "Você tem " + gm.MaxAttempts + " tentativas. Pontuação, combo e recorde.\n\n" +
+            "Você tem " + gm.MaxAttempts + " tentativas para completar a forma.\n\n" +
             "<b>Livre</b>\n" +
-            "Tentativas ilimitadas e sem derrota: treine à vontade.\n" +
-            "Aperte <b>[N]</b> para pular para outra forma.\n" +
-            "No modo Livre a pontuação não vale recorde.\n\n" +
-            "Escolha o modo no menu, antes de iniciar.",
+            "Sem limite de tentativas. <b>[N]</b> troca a forma e zera os pontos.\n\n" +
+            "<b>Difícil</b>\n" +
+            "Como o Clássico, mas a ferramenta muda de tamanho e gira.\n\n" +
+            "Cada modo tem seu recorde. <b>[Esc]</b> pausa a partida.",
 
             "Cada segmento quebrado vale 100 pontos.\n\n" +
             "Acertos seguidos formam um combo e aumentam o\n" +
             "multiplicador: ×1,25, ×1,5... até ×3.\n" +
             "Errar zera o combo.\n\n" +
-            "No Clássico, tentativas que sobram viram bônus.\n\n" +
+            "No Clássico e no Difícil, tentativas que sobram viram bônus.\n\n" +
             "<b>Estrelas</b>: 3 sem erros, 2 com até 2 erros,\n" +
             "1 com mais erros. Derrota não ganha estrela."
         };

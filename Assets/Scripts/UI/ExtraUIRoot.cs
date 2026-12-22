@@ -2,10 +2,11 @@ using UnityEngine;
 
 /// <summary>
 /// Raiz da UI adicionada na versao 1.1.0.
-/// Cria um Canvas proprio (por cima do Canvas da cena) e monta os tres modulos:
+/// Cria um Canvas proprio (por cima do Canvas da cena) e monta os quatro modulos:
 ///   - ScoreUI        : pontuacao/combo durante o jogo e cartao de resultado
 ///   - ModeSelectorUI : botoes Classico / Livre no menu principal
 ///   - TutorialUI     : tela "Como jogar"
+///   - PauseUI        : menu de pausa (Esc)
 ///
 /// Quem cria este objeto e o GameBootstrap.
 /// </summary>
@@ -31,6 +32,7 @@ public class ExtraUIRoot : MonoBehaviour
         gameObject.AddComponent<ScoreUI>().Init(root, gameManager);
         gameObject.AddComponent<ModeSelectorUI>().Init(root, gameManager, this);
         gameObject.AddComponent<TutorialUI>().Init(root, gameManager, this);
+        gameObject.AddComponent<PauseUI>().Init(root, gameManager, this);
     }
 
     /// <summary>Toca o mesmo som de clique dos botoes que ja existem.</summary>

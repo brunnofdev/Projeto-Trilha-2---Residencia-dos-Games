@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Botoes "Classico" / "Livre" no menu principal, com a descricao do modo
+/// Botoes "Classico" / "Livre" / "Dificil" no menu principal, com a descricao do modo
 /// e o recorde. So aparece enquanto o jogo esta no menu.
 ///
 /// As posicoes (em unidades do canvas 1920x1080) foram calculadas a partir do
@@ -16,7 +16,7 @@ public class ModeSelectorUI : MonoBehaviour
     // ---- Layout (ajuste aqui se precisar) ----
     private static readonly Vector2 ButtonSize = new Vector2(200f, 64f);
     private const float ButtonsY = 45f;
-    private const float ButtonsOffsetX = 105f;
+    private const float ButtonsOffsetX = 210f;
     private const float DescriptionY = -22f;
     private const float RecordY = -430f;
 
@@ -26,6 +26,7 @@ public class ModeSelectorUI : MonoBehaviour
     private RectTransform group;
     private Button classicButton;
     private Button freeButton;
+    private Button hardButton;
     private TextMeshProUGUI descriptionText;
     private TextMeshProUGUI recordText;
 
@@ -49,6 +50,11 @@ public class ModeSelectorUI : MonoBehaviour
         freeButton = UIBuilder.CreateButton("Btn_ModoLivre", group, "Livre", ButtonSize, 30f,
             UIBuilder.Muted, () => SelectMode(GameMode.Free));
         UIBuilder.Place((RectTransform)freeButton.transform, center, center,
+            new Vector2(0f, ButtonsY), ButtonSize);
+
+        hardButton = UIBuilder.CreateButton("Btn_ModoDificil", group, "Difícil", ButtonSize, 30f,
+            UIBuilder.Muted, () => SelectMode(GameMode.Hard));
+        UIBuilder.Place((RectTransform)hardButton.transform, center, center,
             new Vector2(ButtonsOffsetX, ButtonsY), ButtonSize);
 
         descriptionText = UIBuilder.CreateText("Descricao", group, "", 24f, UIBuilder.SoftWhite,
@@ -99,15 +105,29 @@ public class ModeSelectorUI : MonoBehaviour
 
     private void RefreshMode()
     {
-        bool classic = gm.CurrentMode == GameMode.Classic;
+        GameMode mode = gm.CurrentMode;
 
-        UIBuilder.SetButtonColor(classicButton, classic ? UIBuilder.Accent : UIBuilder.Muted);
-        UIBuilder.SetButtonColor(freeButton, classic ? UIBuilder.Muted : UIBuilder.Accent);
+        UIBuilder.SetButtonColor(classicButton, mode == GameMode.Classic ? UIBuilder.Accent : UIBuilder.Muted);
+        UIBuilder.SetButtonColor(freeButton, mode == GameMode.Free ? UIBuilder.Accent : UIBuilder.Muted);
+        UIBuilder.SetButtonColor(hardButton, mode == GameMode.Hard ? UIBuilder.Accent : UIBuilder.Muted);
 
-        descriptionText.text = classic
-            ? $"{gm.MaxAttempts} tentativas, pontuação e recorde."
-            : "Tentativas ilimitadas e sem derrota.\nTreine à vontade! [N] pula a forma.";
+        string name;
+        switch (mode)
+        {
+            case GameMode.Free:
+                name = "Livre";
+                descriptionText.text = "Tentativas ilimitadas e sem derrota.\n[N] pula a forma e zera os pontos.";
+                break;
+            case GameMode.Hard:
+                name = "Difícil";
+                descriptionText.text = $"{gm.MaxAttempts} tentativas.\nA ferramenta muda de tamanho e gira sozinha!";
+                break;
+            default:
+                name = "Clássico";
+                descriptionText.text = $"{gm.MaxAttempts} tentativas, pontuação e recorde.";
+                break;
+        }
 
-        recordText.text = $"Recorde (Clássico): {gm.Score.BestScore:N0}";
+        recordText.text = $"Recorde ({name}): {gm.Score.GetBestScore(mode):N0}";
     }
 }

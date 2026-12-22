@@ -38,6 +38,16 @@ public class ToolController : MonoBehaviour
     [SerializeField] private GameObject lineChiselVisual;
     [SerializeField] private Vector3 hammerOffset = Vector3.zero;
 
+    [Header("Modo Dificil")]
+    [SerializeField] private float hardChangeInterval = 1f;
+    [SerializeField] private float hardMinScale = 0.7f;
+    [SerializeField] private float hardMaxScale = 1.4f;
+
+    private GameManager gameManager;
+    private float sizeScale = 1f;
+    private float hardTimer;
+    private Quaternion lastSurfaceRotation = Quaternion.identity;
+
     private int currentToolIndex;
     private float currentAngle;
     private GameObject previewRoot;
@@ -47,6 +57,9 @@ public class ToolController : MonoBehaviour
 
     public ChiselTool CurrentTool => (tools != null && tools.Count > 0) ? tools[currentToolIndex] : null;
     public bool IsDoubleStrikeTool => currentToolIndex == 2;
+
+    /// <summary>Multiplicador atual da area de acerto (1 fora do Modo Dificil).</summary>
+    public float SizeScale => sizeScale;
 
     private void Reset()
     {
@@ -87,6 +100,8 @@ public class ToolController : MonoBehaviour
 
     private void Start()
     {
+        gameManager = FindFirstObjectByType<GameManager>();
+
         if (hammerPivot != null)
             hammerBaseLocalPos = hammerPivot.localPosition;
 
@@ -100,6 +115,9 @@ public class ToolController : MonoBehaviour
 
     private void Update()
     {
+        if (gameManager != null && gameManager.IsPaused)
+            return;
+
         if (Keyboard.current != null)
         {
             if (Keyboard.current.digit1Key.wasPressedThisFrame) SelectTool(0);
@@ -114,6 +132,10 @@ public class ToolController : MonoBehaviour
 
     private void LateUpdate()
     {
+        // No LateUpdate para mudar so DEPOIS do clique do quadro ser processado:
+        // o que o jogador ve na tela e o que o proximo golpe vai acertar.
+        UpdateHardMode();
+
         if (hammerPivot == null || hammerAnimator == null || lineChiselVisual == null) return;
 
         Vector3 pos = hammerPivot.localPosition;
@@ -133,6 +155,60 @@ public class ToolController : MonoBehaviour
         }
 
         hammerPivot.localPosition = pos;
+    }
+
+    private void UpdateHardMode()
+    {
+        bool active = gameManager != null && gameManager.IsPlaying && gameManager.IsHardMode;
+
+        if (!active)
+        {
+            hardTimer = 0f;
+            if (sizeScale != 1f)
+            {
+                sizeScale = 1f;
+                ApplySizeToPreview();
+            }
+            return;
+        }
+
+        if (gameManager.IsPaused) return;
+
+        hardTimer += Time.deltaTime;
+        if (hardTimer < hardChangeInterval) return;
+        hardTimer = 0f;
+
+        sizeScale = Random.Range(hardMinScale, hardMaxScale);
+
+        if (CurrentTool != null && CurrentTool.canRotate)
+        {
+            // Sorteia uma das posicoes validas da ferramenta, sempre diferente da atual
+            int positions = Mathf.RoundToInt(360f / CurrentTool.rotationStep);
+            int jump = Random.Range(1, positions);
+            currentAngle = (currentAngle + jump * CurrentTool.rotationStep) % 360f;
+        }
+
+        ApplySizeToPreview();
+
+        if (previewRoot != null)
+            previewRoot.transform.rotation = lastSurfaceRotation * Quaternion.Euler(0f, currentAngle, 0f);
+
+        if (chiselHolder != null)
+            chiselHolder.localRotation = Quaternion.Euler(0f, currentAngle, 0f);
+    }
+
+    private void ApplySizeToPreview()
+    {
+        if (previewRoot == null || CurrentTool == null) return;
+
+        // Um marcador por segmento da ferramenta, na mesma ordem
+        for (int i = 0; i < CurrentTool.segments.Count && i < previewRoot.transform.childCount; i++)
+        {
+            HitboxSegment seg = CurrentTool.segments[i];
+            Transform marker = previewRoot.transform.GetChild(i);
+            marker.localPosition = seg.localOffset * sizeScale;
+            marker.localScale = new Vector3(seg.size.x * sizeScale, 0.003f, seg.size.z * sizeScale);
+        }
     }
 
     public Quaternion GetSurfaceRotation(Vector3 normal, Vector3 forward)
@@ -179,6 +255,7 @@ public class ToolController : MonoBehaviour
         if (previewRoot == null || CurrentTool == null) return;
 
         Quaternion surfaceRot = GetSurfaceRotation(normal, forward);
+        lastSurfaceRotation = surfaceRot;
         Quaternion toolRot = surfaceRot * Quaternion.Euler(0f, currentAngle, 0f);
 
         previewRoot.SetActive(true);
@@ -250,5 +327,7 @@ public class ToolController : MonoBehaviour
             if (previewMaterial != null)
                 marker.GetComponent<Renderer>().sharedMaterial = previewMaterial;
         }
+
+        ApplySizeToPreview();
     }
 }
