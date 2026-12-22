@@ -41,9 +41,12 @@ public class UIManager : MonoBehaviour
         resultPanel.SetActive(false);
     }
 
-    public void UpdateHUD(int currentAttempts, int maxAttempts, int currentProgress, int totalProgress)
+    public void UpdateHUD(int currentAttempts, int maxAttempts, int currentProgress, int totalProgress, bool unlimitedAttempts = false)
     {
-        textAttempts.text = $"Tentativas: {currentAttempts}/{maxAttempts}";
+        // Modo Livre: tentativas ilimitadas (texto curto para caber na caixa da HUD)
+        textAttempts.text = unlimitedAttempts
+            ? "Tentativas: --"
+            : $"Tentativas: {currentAttempts}/{maxAttempts}";
         textProgress.text = $"Progresso: {currentProgress}/{totalProgress}";
     }
 
