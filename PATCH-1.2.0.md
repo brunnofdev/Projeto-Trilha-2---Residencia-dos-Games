@@ -49,14 +49,4 @@ No Inspector do objeto com o `ToolController`, seção **Modo Difícil**:
 2. Extraia o zip na raiz do projeto, substituindo os arquivos.
 3. Abra o Unity. Ele cria o `UI/PauseUI.cs.meta` sozinho; inclua esse arquivo quando fizer o commit.
 
-## Verificação
-Os scripts compilaram contra uma simulação das classes da Unity, e um teste confirmou os recordes e bônus por modo.
-**O jogo não foi executado no Unity.** Antes de publicar, teste:
 
-- [ ] O projeto abre sem erros no Console.
-- [ ] Os três botões de modo aparecem alinhados no menu.
-- [ ] No Difícil, a marca muda de tamanho e gira, e o golpe bate com ela.
-- [ ] `Esc` pausa e retoma; **Menu inicial** volta ao menu sem o jogo ficar congelado.
-- [ ] Os recordes continuam depois de fechar e abrir o jogo.
-- [ ] O texto do placar e do tutorial cabe na tela.
-- [ ] O equilíbrio do Difícil está bom (principalmente o tamanho em 140%).
