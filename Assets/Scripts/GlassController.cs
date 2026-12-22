@@ -115,7 +115,7 @@ public class GlassController : MonoBehaviour
         }
 
         if (newlyCompleted > 0)
-            gameManager.RegisterHit(toolController.IsDoubleStrikeTool);
+            gameManager.RegisterHit(toolController.IsDoubleStrikeTool, newlyCompleted);
     }
 
     private void SpawnCrackEffect(Vector3 position, Vector3 normal)
