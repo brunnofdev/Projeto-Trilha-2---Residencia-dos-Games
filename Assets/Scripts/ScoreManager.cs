@@ -12,7 +12,7 @@ public struct MatchResult
     public int maxCombo;
     public int misses;
     public int stars;           // 0 (derrota) a 3
-    public int bestScore;       // recorde do modo Classico depois desta partida
+    public int bestScore;       // recorde do modo jogado depois desta partida
     public bool isNewRecord;
 }
 
@@ -26,9 +26,9 @@ public struct MatchResult
 ///  - Acertos seguidos formam um combo: o multiplicador sobe 0.25 por acerto
 ///    (x1, x1.25, x1.5 ...) ate o maximo de x3.
 ///  - Errar zera o combo.
-///  - Modo Classico: vitoria ganha +50 por tentativa que sobrou.
+///  - Classico e Dificil: vitoria ganha +50 por tentativa que sobrou.
 ///  - Estrelas (so na vitoria): 0 erros = 3, ate 2 erros = 2, mais que isso = 1.
-///  - O recorde (PlayerPrefs) vale so para o modo Classico.
+///  - Cada modo tem seu proprio recorde (PlayerPrefs).
 /// </summary>
 public class ScoreManager
 {
@@ -37,22 +37,18 @@ public class ScoreManager
     public const float ComboStep = 0.25f;
     public const float MaxMultiplier = 3f;
 
-    private const string BestScoreKey = "GlassBreaker.BestScore.Classic";
-
     public int Score { get; private set; }
     public int Combo { get; private set; }
     public int MaxCombo { get; private set; }
     public int Misses { get; private set; }
 
-    /// <summary>Recorde salvo do modo Classico.</summary>
-    public int BestScore { get; private set; }
-
     public float Multiplier => GetMultiplier(Combo);
 
-    public ScoreManager()
-    {
-        BestScore = PlayerPrefs.GetInt(BestScoreKey, 0);
-    }
+    // Gera "GlassBreaker.BestScore.Classic" (mesma chave da v1.1.0), ".Free" e ".Hard"
+    private static string BestScoreKey(GameMode mode) => "GlassBreaker.BestScore." + mode;
+
+    /// <summary>Recorde salvo do modo informado.</summary>
+    public int GetBestScore(GameMode mode) => PlayerPrefs.GetInt(BestScoreKey(mode), 0);
 
     public static float GetMultiplier(int combo)
     {
@@ -107,23 +103,23 @@ public class ScoreManager
     }
 
     /// <summary>
-    /// Fecha a partida: aplica o bonus, atualiza o recorde (so no modo Classico)
+    /// Fecha a partida: aplica o bonus, atualiza o recorde do modo
     /// e devolve o resumo para a tela de resultado.
     /// </summary>
     public MatchResult FinishMatch(GameMode mode, bool victory, int attemptsLeft)
     {
         int bonus = 0;
-        if (victory && mode == GameMode.Classic)
+        if (victory && mode != GameMode.Free)
             bonus = Mathf.Max(0, attemptsLeft) * BonusPerRemainingAttempt;
 
         Score += bonus;
 
-        bool newRecord = false;
-        if (mode == GameMode.Classic && Score > BestScore)
+        int bestScore = GetBestScore(mode);
+        bool newRecord = Score > bestScore;
+        if (newRecord)
         {
-            BestScore = Score;
-            newRecord = true;
-            PlayerPrefs.SetInt(BestScoreKey, BestScore);
+            bestScore = Score;
+            PlayerPrefs.SetInt(BestScoreKey(mode), bestScore);
             PlayerPrefs.Save();
         }
 
@@ -136,7 +132,7 @@ public class ScoreManager
             maxCombo = MaxCombo,
             misses = Misses,
             stars = victory ? CalculateStars(Misses) : 0,
-            bestScore = BestScore,
+            bestScore = bestScore,
             isNewRecord = newRecord
         };
     }

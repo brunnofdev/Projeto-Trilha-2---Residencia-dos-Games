@@ -177,9 +177,8 @@ public class ScoreUI : MonoBehaviour
             ? $"COMBO {score.Combo}  (×{score.Multiplier:0.##})"
             : "";
 
-        modeText.text = gm.IsFreeMode
-            ? "Modo Livre  •  sem recorde"
-            : $"Modo Clássico  •  Recorde: {score.BestScore:N0}";
+        string modeName = gm.IsFreeMode ? "Livre" : gm.IsHardMode ? "Difícil" : "Clássico";
+        modeText.text = $"Modo {modeName}  •  Recorde: {score.GetBestScore(gm.CurrentMode):N0}  •  Esc: pausa";
     }
 
     private void HandlePointsScored(int points)
@@ -204,13 +203,7 @@ public class ScoreUI : MonoBehaviour
             stats += $"\nBônus de tentativas: +{result.bonus:N0}";
         cardStats.text = stats;
 
-        if (result.mode == GameMode.Free)
-        {
-            cardRecord.color = UIBuilder.SoftWhite;
-            cardRecord.fontStyle = FontStyles.Normal;
-            cardRecord.text = "Modo Livre\nsem recorde";
-        }
-        else if (result.isNewRecord)
+        if (result.isNewRecord)
         {
             cardRecord.color = UIBuilder.Gold;
             cardRecord.fontStyle = FontStyles.Bold;

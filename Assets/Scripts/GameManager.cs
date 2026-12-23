@@ -34,6 +34,11 @@ public class GameManager : MonoBehaviour
     // ---- v1.1.0: modo de jogo e pontuacao ----
     public GameMode CurrentMode { get; private set; }
     public bool IsFreeMode => CurrentMode == GameMode.Free;
+    public bool IsHardMode => CurrentMode == GameMode.Hard;
+
+    // ---- v1.2.0: pausa ----
+    public bool IsPaused { get; private set; }
+    public event System.Action<bool> OnPauseChanged;
     public ScoreManager Score { get; private set; }
     public int MaxAttempts => maxAttempts;
     public int RemainingAttempts => remainingAttempts;
@@ -48,6 +53,8 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
+        Time.timeScale = 1f;
+
         Score = new ScoreManager();
 
         CurrentMode = (GameMode)PlayerPrefs.GetInt(ModeKey, (int)GameMode.Classic);
@@ -66,8 +73,32 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         // Modo Livre: [N] pula para outra forma
-        if (IsPlaying && IsFreeMode && Keyboard.current != null && Keyboard.current.nKey.wasPressedThisFrame)
+        if (IsPlaying && !IsPaused && IsFreeMode && Keyboard.current != null && Keyboard.current.nKey.wasPressedThisFrame)
             SkipShape();
+    }
+
+    private void OnDestroy()
+    {
+        // Garante que o jogo nao fique congelado ao sair da cena
+        Time.timeScale = 1f;
+    }
+
+    /// <summary>Pausa ou retoma a partida.</summary>
+    public void SetPaused(bool paused)
+    {
+        if (IsPaused == paused || (paused && !IsPlaying))
+            return;
+
+        IsPaused = paused;
+        Time.timeScale = paused ? 0f : 1f;
+        OnPauseChanged?.Invoke(paused);
+    }
+
+    /// <summary>Abandona a partida e volta ao menu (recarrega a cena). Nao salva recorde.</summary>
+    public void ReturnToMenu()
+    {
+        SetPaused(false);
+        uiManager.RestartGame();
     }
 
     private void SetState(GameState newState)
@@ -91,6 +122,7 @@ public class GameManager : MonoBehaviour
     // Atalhos sem parametro, para poder ligar em botoes pelo Inspector (UnityEvent).
     public void SetClassicMode() => SetMode(GameMode.Classic);
     public void SetFreeMode() => SetMode(GameMode.Free);
+    public void SetHardMode() => SetMode(GameMode.Hard);
 
     public void StartGame()
     {
@@ -116,13 +148,13 @@ public class GameManager : MonoBehaviour
         RefreshHUD();
     }
 
-    /// <summary>Modo Livre: troca a forma atual por outra (zera so o combo).</summary>
+    /// <summary>Modo Livre: troca a forma atual por outra (zera a pontuacao, para o recorde valer uma forma so).</summary>
     public void SkipShape()
     {
-        if (!IsPlaying || !IsFreeMode)
+        if (!IsPlaying || IsPaused || !IsFreeMode)
             return;
 
-        Score.ResetCombo();
+        Score.StartMatch();
         glassController.LoadShape(GetRandomShape());
         RefreshHUD();
     }
