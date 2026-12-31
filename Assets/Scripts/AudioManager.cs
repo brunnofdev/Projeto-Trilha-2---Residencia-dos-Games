@@ -20,6 +20,47 @@ public class AudioManager : MonoBehaviour
     private float minPitch = 0.92f;
     private float maxPitch = 1.08f;
 
+    private float baseMusicVolume = 1f;
+    private float baseSfxVolume = 1f;
+    private bool baseVolumesCaptured;
+
+    private void Awake()
+    {
+        CaptureBaseVolumes();
+        ApplyVolumeSettings(SettingsUI.MusicVolume, SettingsUI.SfxVolume, SettingsUI.IsMuted);
+    }
+
+    private void CaptureBaseVolumes()
+    {
+        if (baseVolumesCaptured)
+            return;
+
+        if (musicSource != null)
+            baseMusicVolume = musicSource.volume;
+
+        if (sfxSource != null)
+            baseSfxVolume = sfxSource.volume;
+
+        baseVolumesCaptured = true;
+    }
+
+    public void ApplyVolumeSettings(float musicVol, float sfxVol, bool muted)
+    {
+        CaptureBaseVolumes();
+
+        if (musicSource != null)
+        {
+            musicSource.volume = baseMusicVolume * Mathf.Clamp01(musicVol);
+            musicSource.mute = muted;
+        }
+
+        if (sfxSource != null)
+        {
+            sfxSource.volume = baseSfxVolume * Mathf.Clamp01(sfxVol);
+            sfxSource.mute = muted;
+        }
+    }
+
     public void PlayLofiMusic()
     {
         if (musicSource == null || lofiMusic == null)

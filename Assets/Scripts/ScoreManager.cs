@@ -50,6 +50,17 @@ public class ScoreManager
     /// <summary>Recorde salvo do modo informado.</summary>
     public int GetBestScore(GameMode mode) => PlayerPrefs.GetInt(BestScoreKey(mode), 0);
 
+    /// <summary>Apaga apenas os recordes salvos de todos os modos (sem afetar configuracoes).</summary>
+    public void ClearRecords()
+    {
+        foreach (GameMode mode in System.Enum.GetValues(typeof(GameMode)))
+        {
+            PlayerPrefs.DeleteKey(BestScoreKey(mode));
+        }
+
+        PlayerPrefs.Save();
+    }
+
     public static float GetMultiplier(int combo)
     {
         if (combo <= 1)

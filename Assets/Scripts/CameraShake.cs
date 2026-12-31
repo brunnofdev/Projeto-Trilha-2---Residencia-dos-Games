@@ -40,8 +40,22 @@ public class CameraShake : MonoBehaviour
         RestartShake(ShakeRoutine(heavyDuration * 1.8f, heavyMagnitude * 1.6f, impactDelay));
     }
 
+    public void StopShake()
+    {
+        if (activeShake != null)
+        {
+            StopCoroutine(activeShake);
+            activeShake = null;
+        }
+
+        transform.localPosition = originalLocalPos;
+    }
+
     private void RestartShake(IEnumerator routine)
     {
+        if (!SettingsUI.IsShakeEnabled)
+            return;
+
         if (activeShake != null)
         {
             StopCoroutine(activeShake);

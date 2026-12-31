@@ -48,6 +48,7 @@ public class GameManager : MonoBehaviour
     public event System.Action<GameState> OnStateChanged;
     public event System.Action<GameMode> OnModeChanged;
     public event System.Action OnScoreChanged;
+    public event System.Action OnRecordsCleared;
     public event System.Action<int> OnPointsScored;
     public event System.Action<MatchResult> OnMatchEnded;
 
@@ -99,6 +100,16 @@ public class GameManager : MonoBehaviour
     {
         SetPaused(false);
         uiManager.RestartGame();
+    }
+
+    /// <summary>Apaga apenas os recordes salvos e atualiza menu e HUD.</summary>
+    public void ClearRecords()
+    {
+        Score.ClearRecords();
+        OnRecordsCleared?.Invoke();
+
+        if (IsPlaying)
+            OnScoreChanged?.Invoke();
     }
 
     private void SetState(GameState newState)

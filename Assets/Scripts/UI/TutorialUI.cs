@@ -23,6 +23,7 @@ public class TutorialUI : MonoBehaviour
 
     private GameManager gm;
     private ExtraUIRoot root;
+    private SettingsUI settingsUI;
 
     private string[] titles;
     private string[] bodies;
@@ -36,10 +37,11 @@ public class TutorialUI : MonoBehaviour
     private Button backButton;
     private Button nextButton;
 
-    public void Init(RectTransform canvasRoot, GameManager gameManager, ExtraUIRoot uiRoot)
+    public void Init(RectTransform canvasRoot, GameManager gameManager, ExtraUIRoot uiRoot, SettingsUI settings)
     {
         gm = gameManager;
         root = uiRoot;
+        settingsUI = settings;
 
         BuildPages();
         BuildOpenButton(canvasRoot);
@@ -62,6 +64,9 @@ public class TutorialUI : MonoBehaviour
     private void Update()
     {
         if (overlay == null || !overlay.activeSelf || Keyboard.current == null)
+            return;
+
+        if (settingsUI != null && settingsUI.BlocksEscape)
             return;
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame) Close();
@@ -147,10 +152,10 @@ public class TutorialUI : MonoBehaviour
         UIBuilder.Stretch(dim.rectTransform);
         overlay = dim.gameObject;
 
-        Image border = UIBuilder.CreateImage("Borda", dim.transform, UIBuilder.Accent, false);
+        Image border = UIBuilder.CreateImage("Borda", dim.transform, UIBuilder.PanelBorder, false);
         UIBuilder.Place(border.rectTransform, center, center, Vector2.zero, CardSize + new Vector2(10f, 10f));
 
-        Image card = UIBuilder.CreateImage("Card", dim.transform, new Color(0.10f, 0.075f, 0.06f, 1f), true);
+        Image card = UIBuilder.CreateImage("Card", dim.transform, UIBuilder.PanelDark, true);
         UIBuilder.Place(card.rectTransform, center, center, Vector2.zero, CardSize);
 
         titleText = UIBuilder.CreateText("Titulo", card.transform, "", 54f, UIBuilder.AccentText,
