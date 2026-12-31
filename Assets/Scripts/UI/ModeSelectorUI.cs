@@ -69,6 +69,7 @@ public class ModeSelectorUI : MonoBehaviour
 
         gm.OnModeChanged += HandleModeChanged;
         gm.OnStateChanged += HandleStateChanged;
+        gm.OnRecordsCleared += RefreshMode;
 
         RefreshMode();
         HandleStateChanged(gm.CurrentState);
@@ -81,6 +82,7 @@ public class ModeSelectorUI : MonoBehaviour
 
         gm.OnModeChanged -= HandleModeChanged;
         gm.OnStateChanged -= HandleStateChanged;
+        gm.OnRecordsCleared -= RefreshMode;
     }
 
     private void SelectMode(GameMode mode)

@@ -5,21 +5,23 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Menu de pausa (tecla Esc), disponivel em todos os modos durante a partida.
-/// Permite continuar ou voltar ao menu inicial.
+/// Permite continuar, abrir configuracoes ou voltar ao menu inicial.
 /// </summary>
 public class PauseUI : MonoBehaviour
 {
     private GameManager gm;
     private ExtraUIRoot root;
+    private SettingsUI settingsUI;
     private GameObject overlay;
 
-    public void Init(RectTransform canvasRoot, GameManager gameManager, ExtraUIRoot uiRoot)
+    public void Init(RectTransform canvasRoot, GameManager gameManager, ExtraUIRoot uiRoot, SettingsUI settings)
     {
         gm = gameManager;
         root = uiRoot;
+        settingsUI = settings;
 
         Vector2 center = new Vector2(0.5f, 0.5f);
-        Vector2 cardSize = new Vector2(560f, 420f);
+        Vector2 cardSize = new Vector2(560f, 510f);
         Vector2 buttonSize = new Vector2(340f, 72f);
 
         // Fundo que escurece a tela e bloqueia cliques no que esta atras
@@ -35,19 +37,23 @@ public class PauseUI : MonoBehaviour
 
         TextMeshProUGUI title = UIBuilder.CreateText("Titulo", card.transform, "PAUSADO", 54f,
             UIBuilder.AccentText, TextAlignmentOptions.Center, FontStyles.Bold);
-        UIBuilder.Place(title.rectTransform, center, center, new Vector2(0f, 130f), new Vector2(500f, 70f));
+        UIBuilder.Place(title.rectTransform, center, center, new Vector2(0f, 175f), new Vector2(500f, 70f));
 
         Button resume = UIBuilder.CreateButton("Btn_Continuar", card.transform, "Continuar", buttonSize, 30f,
             UIBuilder.Accent, Resume);
-        UIBuilder.Place((RectTransform)resume.transform, center, center, new Vector2(0f, 15f), buttonSize);
+        UIBuilder.Place((RectTransform)resume.transform, center, center, new Vector2(0f, 65f), buttonSize);
+
+        Button settingsBtn = UIBuilder.CreateButton("Btn_ConfiguracoesPausa", card.transform, "Configurações", buttonSize, 30f,
+            UIBuilder.Muted, OpenSettings);
+        UIBuilder.Place((RectTransform)settingsBtn.transform, center, center, new Vector2(0f, -25f), buttonSize);
 
         Button menu = UIBuilder.CreateButton("Btn_MenuInicial", card.transform, "Menu inicial", buttonSize, 30f,
             UIBuilder.Muted, BackToMenu);
-        UIBuilder.Place((RectTransform)menu.transform, center, center, new Vector2(0f, -80f), buttonSize);
+        UIBuilder.Place((RectTransform)menu.transform, center, center, new Vector2(0f, -115f), buttonSize);
 
         TextMeshProUGUI hint = UIBuilder.CreateText("Aviso", card.transform,
             "Voltar ao menu abandona a partida atual.", 22f, UIBuilder.SoftWhite, TextAlignmentOptions.Center);
-        UIBuilder.Place(hint.rectTransform, center, center, new Vector2(0f, -160f), new Vector2(520f, 34f));
+        UIBuilder.Place(hint.rectTransform, center, center, new Vector2(0f, -200f), new Vector2(520f, 34f));
 
         gm.OnPauseChanged += HandlePauseChanged;
         overlay.SetActive(false);
@@ -64,6 +70,9 @@ public class PauseUI : MonoBehaviour
         if (gm == null || Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
             return;
 
+        if (settingsUI != null && settingsUI.BlocksEscape)
+            return;
+
         if (gm.IsPlaying)
             gm.SetPaused(!gm.IsPaused);
     }
@@ -77,6 +86,13 @@ public class PauseUI : MonoBehaviour
     {
         root.PlayClick();
         gm.SetPaused(false);
+    }
+
+    private void OpenSettings()
+    {
+        root.PlayClick();
+        if (settingsUI != null)
+            settingsUI.Open();
     }
 
     private void BackToMenu()

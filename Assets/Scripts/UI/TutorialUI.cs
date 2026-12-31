@@ -23,6 +23,7 @@ public class TutorialUI : MonoBehaviour
 
     private GameManager gm;
     private ExtraUIRoot root;
+    private SettingsUI settingsUI;
 
     private string[] titles;
     private string[] bodies;
@@ -36,10 +37,11 @@ public class TutorialUI : MonoBehaviour
     private Button backButton;
     private Button nextButton;
 
-    public void Init(RectTransform canvasRoot, GameManager gameManager, ExtraUIRoot uiRoot)
+    public void Init(RectTransform canvasRoot, GameManager gameManager, ExtraUIRoot uiRoot, SettingsUI settings)
     {
         gm = gameManager;
         root = uiRoot;
+        settingsUI = settings;
 
         BuildPages();
         BuildOpenButton(canvasRoot);
@@ -62,6 +64,9 @@ public class TutorialUI : MonoBehaviour
     private void Update()
     {
         if (overlay == null || !overlay.activeSelf || Keyboard.current == null)
+            return;
+
+        if (settingsUI != null && settingsUI.BlocksEscape)
             return;
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame) Close();
